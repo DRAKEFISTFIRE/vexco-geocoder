@@ -1,0 +1,121 @@
+<?php
+
+declare(strict_types=1);
+
+$root = dirname(__DIR__);
+require $root . '/vendor/autoload.php';
+
+use Vexco\Geocoding\Address\AddressNormalizer;
+use Vexco\Geocoding\Classification\ResultClassifier;
+use Vexco\Geocoding\Config;
+use Vexco\Geocoding\Domain\Classification;
+use Vexco\Geocoding\Domain\Company;
+use Vexco\Geocoding\Domain\GeocodeStatus;
+use Vexco\Geocoding\Exception\ConfigurationException;
+use Vexco\Geocoding\Exception\HubSpotApiException;
+use Vexco\Geocoding\HubSpot\CompanyRepository;
+use Vexco\Geocoding\HubSpot\HubSpotClient;
+use Vexco\Geocoding\HubSpot\HubSpotResultWriter;
+use Vexco\Geocoding\HubSpot\PropertyProvisioner;
+use Vexco\Geocoding\Nominatim\NominatimClient;
+use Vexco\Geocoding\Service\GeocodingService;
+
+const USAGE = <<<'TXT'
+Uso: php bin/geocode [opciones]
+
+Geocodifica las empresas de HubSpot con ejercicio_geo_seed = true.
+Por defecto procesa solo las pendientes (sin estado o con ERROR_TEMPORAL).
+
+Opciones:
+  --dry-run    Solo lectura: no crea propiedades ni escribe en HubSpot. Examina todas las empresas seed.
+  --force      Reprocesa todas las empresas seed, aunque ya tengan estado.
+  --limit=N    Procesa como máximo N empresas.
+  --help       Muestra esta ayuda.
+
+Códigos de salida: 0 correcto; 1 ejecución con problemas; 2 error de configuración o de uso.
+
+TXT;
+
+$options = getopt('', ['dry-run', 'force', 'limit:', 'help']);
+
+if (isset($options['help'])) {
+    echo USAGE;
+    exit(0);
+}
+
+$limit = null;
+if (isset($options['limit'])) {
+    $raw = (string) $options['limit'];
+    if (!ctype_digit($raw) || (int) $raw < 1) {
+        fwrite(STDERR, "--limit debe ser un entero mayor que 0.\n");
+        exit(2);
+    }
+    $limit = (int) $raw;
+}
+
+$dryRun = isset($options['dry-run']);
+$force = isset($options['force']);
+
+try {
+    $config = Config::fromEnvironment($root);
+    $hubspot = HubSpotClient::fromConfig($config);
+
+    echo $dryRun ? "Modo simulación (solo lectura).\n" : "Modo real: se escribirá en HubSpot.\n";
+
+    if (!$dryRun) {
+        $created = (new PropertyProvisioner($hubspot, $config))->provision();
+        echo $created === []
+            ? "Propiedades geo_* ya existentes.\n"
+            : 'Propiedades creadas: ' . implode(', ', $created) . "\n";
+    }
+
+    $repository = new CompanyRepository($hubspot, $config);
+    $companies = ($dryRun || $force) ? $repository->findAll() : $repository->findPending();
+    if ($limit !== null) {
+        $companies = array_slice($companies, 0, $limit);
+    }
+    echo sprintf("Empresas a procesar: %d\n\n", count($companies));
+
+    $service = new GeocodingService(
+        new AddressNormalizer($config->defaultCountry),
+        NominatimClient::fromConfig($config, $root . '/var/cache/nominatim'),
+        new ResultClassifier(),
+        $dryRun ? null : new HubSpotResultWriter($hubspot, $config),
+    );
+
+    $summary = $service->run(
+        $companies,
+        static function (int $position, int $total, Company $company, Classification $result): void {
+            echo sprintf(
+                "[%d/%d] %s (#%s) -> %s%s\n",
+                $position,
+                $total,
+                $company->name ?? 'sin nombre',
+                $company->id,
+                $result->status->value,
+                $result->status === GeocodeStatus::Ok ? '' : ' | ' . $result->reason
+            );
+        }
+    );
+} catch (ConfigurationException $e) {
+    fwrite(STDERR, 'Error de configuración: ' . $e->getMessage() . "\n");
+    exit(2);
+} catch (HubSpotApiException $e) {
+    fwrite(STDERR, 'Error de HubSpot: ' . $e->getMessage() . "\n");
+    exit(1);
+}
+
+echo "\n=== Resumen ===\n";
+foreach (GeocodeStatus::cases() as $status) {
+    echo sprintf("%-15s %d\n", $status->value, $summary->count($status));
+}
+echo sprintf("%-15s %d\n", 'TOTAL', $summary->total());
+
+if ($summary->isAborted()) {
+    echo "\nATENCIÓN: " . $summary->abortReason() . "\n";
+}
+foreach ($summary->writeErrors() as $error) {
+    echo "No se pudo guardar. {$error}\n";
+}
+
+exit($summary->hasProblems() ? 1 : 0);

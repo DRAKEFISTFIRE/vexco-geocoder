@@ -16,7 +16,7 @@ use Vexco\Geocoding\Exception\NominatimException;
  * Cliente de Nominatim (OpenStreetMap) siguiendo su política de uso:
  * User-Agent identificable, máximo 1 petición por segundo, sin repetir consultas (caché).
  */
-final class NominatimClient
+final class NominatimClient implements Geocoder
 {
     private const MAX_ATTEMPTS = 3;
     private const MAX_WAIT_SECONDS = 60.0;
