@@ -1,0 +1,5 @@
+/vendor/
+.env
+/var/
+.phpunit.cache/
+composer.lock.bak

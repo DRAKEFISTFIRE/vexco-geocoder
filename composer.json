@@ -1,0 +1,28 @@
+{
+    "name": "candidato/vexco-geocoder",
+    "description": "Geocodificación de empresas de HubSpot con Nominatim",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "ext-json": "*",
+        "guzzlehttp/guzzle": "^7.8",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Vexco\\Geocoder\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Vexco\\Geocoder\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
