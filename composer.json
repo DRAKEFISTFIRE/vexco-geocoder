@@ -1,12 +1,12 @@
 {
-    "name": "candidato/vexco-geocoder",
-    "description": "Geocodificación de empresas de HubSpot con Nominatim",
+    "name": "candidato/vexco-geocoding",
+    "description": "Geocodificación de empresas de HubSpot con Nominatim (prueba técnica Vexco)",
     "type": "project",
     "license": "proprietary",
     "require": {
-        "php": ">=8.2",
+        "php": "^8.2",
         "ext-json": "*",
-        "guzzlehttp/guzzle": "^7.8",
+        "guzzlehttp/guzzle": "^7.9",
         "vlucas/phpdotenv": "^5.6"
     },
     "require-dev": {
@@ -14,15 +14,19 @@
     },
     "autoload": {
         "psr-4": {
-            "Vexco\\Geocoder\\": "src/"
+            "Vexco\\Geocoding\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Vexco\\Geocoder\\Tests\\": "tests/"
+            "Vexco\\Geocoding\\Tests\\": "tests/"
         }
     },
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "scripts": {
+        "test": "phpunit"
     }
 }
