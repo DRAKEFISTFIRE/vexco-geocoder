@@ -3,3 +3,4 @@
 /var/
 .phpunit.cache/
 composer.lock.bak
+.env.example
