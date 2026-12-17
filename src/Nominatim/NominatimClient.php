@@ -93,9 +93,11 @@ final class NominatimClient implements Geocoder
             'format' => 'jsonv2',
             'addressdetails' => 1,
             'limit' => 1,
-            'countrycodes' => $countryCode,
             'accept-language' => 'es',
         ];
+        if ($countryCode !== '') {
+            $params['countrycodes'] = $countryCode;
+        }
 
         for ($attempt = 1; ; $attempt++) {
             $this->limiter->wait();

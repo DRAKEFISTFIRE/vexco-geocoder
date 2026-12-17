@@ -17,7 +17,10 @@ use Vexco\Geocoding\HubSpot\CompanyRepository;
 use Vexco\Geocoding\HubSpot\HubSpotClient;
 use Vexco\Geocoding\HubSpot\HubSpotResultWriter;
 use Vexco\Geocoding\HubSpot\PropertyProvisioner;
+use Vexco\Geocoding\Nominatim\FallbackGeocoder;
 use Vexco\Geocoding\Nominatim\NominatimClient;
+use Vexco\Geocoding\Nominatim\Variant\WithoutCountry;
+use Vexco\Geocoding\Nominatim\Variant\WithoutStreetType;
 use Vexco\Geocoding\Service\GeocodingService;
 
 const USAGE = <<<'TXT'
@@ -78,7 +81,10 @@ try {
 
     $service = new GeocodingService(
         new AddressNormalizer($config->defaultCountry),
-        NominatimClient::fromConfig($config, $root . '/var/cache/nominatim'),
+        new FallbackGeocoder(
+            NominatimClient::fromConfig($config, $root . '/var/cache/nominatim'),
+            [new WithoutStreetType(), new WithoutCountry()],
+        ),
         new ResultClassifier(),
         $dryRun ? null : new HubSpotResultWriter($hubspot, $config),
     );

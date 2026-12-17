@@ -56,6 +56,8 @@ final class AddressNormalizer
         'paísesbajos' => 'nl', 'paisesbajos' => 'nl', 'holanda' => 'nl', 'netherlands' => 'nl',
         'bélgica' => 'be', 'belgica' => 'be', 'belgium' => 'be',
         'suiza' => 'ch', 'switzerland' => 'ch',
+        'venezuela' => 've', 'argentina' => 'ar', 'colombia' => 'co', 'chile' => 'cl',
+        'perú' => 'pe', 'peru' => 'pe',
     ];
 
     public function __construct(private readonly string $defaultCountry)
