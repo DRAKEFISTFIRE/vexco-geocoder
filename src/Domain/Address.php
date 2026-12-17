@@ -24,12 +24,18 @@ final class Address
     }
 
     /**
-     * ¿La calle incluye número de portal? "Calle 2 de Mayo" y "s/n" no cuentan.
-     * Sirve para saber si tiene sentido esperar un resultado a nivel de edificio.
+     * Número de portal de la calle, si lo hay. "Calle 2 de Mayo" y "s/n" no cuentan.
      */
+    public function houseNumber(): ?int
+    {
+        return preg_match('/\b(\d{1,4})[a-z]?\b(?!\s+de\b)/iu', $this->street, $m) === 1
+            ? (int) $m[1]
+            : null;
+    }
+
     public function hasHouseNumber(): bool
     {
-        return preg_match('/\b\d{1,4}[a-z]?\b(?!\s+de\b)/iu', $this->street) === 1;
+        return $this->houseNumber() !== null;
     }
 
     /** Texto libre para el parámetro q de Nominatim. */
