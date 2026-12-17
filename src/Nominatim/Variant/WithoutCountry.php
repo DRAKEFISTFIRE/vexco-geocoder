@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vexco\Geocoding\Nominatim\Variant;
 
 use Vexco\Geocoding\Domain\Address;
+use Vexco\Geocoding\Nominatim\GeocodeHit;
 
 /**
  * Busca sin filtro de país, por si el país guardado es erróneo. El resultado se clasifica
@@ -28,5 +29,14 @@ final class WithoutCountry implements AddressVariant
             countryAssumed: false,
             notes: $address->notes,
         );
+    }
+
+    /** Fuera del país indicado solo vale un resultado en la misma localidad. */
+    public function accepts(Address $original, GeocodeHit $hit): bool
+    {
+        $locality = $hit->locality();
+
+        return $original->city === null
+            || ($locality !== null && mb_strtolower($locality) === mb_strtolower($original->city));
     }
 }

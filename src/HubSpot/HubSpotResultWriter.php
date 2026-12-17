@@ -51,7 +51,7 @@ final class HubSpotResultWriter implements ResultWriter
      */
     private function properties(Classification $classification): array
     {
-        return [
+        $properties = [
             $this->config->propertyName('estado') => $classification->status->value,
             $this->config->propertyName('latitud') => $this->coordinate($classification->lat),
             $this->config->propertyName('longitud') => $this->coordinate($classification->lon),
@@ -62,6 +62,11 @@ final class HubSpotResultWriter implements ResultWriter
                 ->setTimezone(new DateTimeZone('UTC'))
                 ->format('Y-m-d\TH:i:s\Z'),
         ];
+        if ($classification->fingerprint !== null) {
+            $properties[$this->config->propertyName('huella')] = $classification->fingerprint;
+        }
+
+        return $properties;
     }
 
     private function coordinate(?float $value): string

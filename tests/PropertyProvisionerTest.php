@@ -50,7 +50,7 @@ final class PropertyProvisionerTest extends TestCase
             new Response(201, [], '{}'),                                                  // POST grupo
             new Response(200, [], '{"results":[{"name":"name"},{"name":"domain"}]}'),     // GET propiedades
         ];
-        for ($i = 0; $i < 5; $i++) {
+        for ($i = 0; $i < 6; $i++) {
             $responses[] = new Response(201, [], '{}');                                   // POST propiedades
         }
 
@@ -62,10 +62,11 @@ final class PropertyProvisionerTest extends TestCase
             'geo_maria_longitud',
             'geo_maria_motivo',
             'geo_maria_fecha',
+            'geo_maria_huella',
         ], $created);
 
-        // 2 lecturas + 1 grupo + 5 propiedades
-        $this->assertCount(8, $this->history);
+        // 2 lecturas + 1 grupo + 6 propiedades
+        $this->assertCount(9, $this->history);
 
         $this->assertSame('GET', $this->history[0]['request']->getMethod());
 
@@ -88,6 +89,7 @@ final class PropertyProvisionerTest extends TestCase
                 ['name' => 'geo_maria_longitud'],
                 ['name' => 'geo_maria_motivo'],
                 ['name' => 'geo_maria_fecha'],
+                ['name' => 'geo_maria_huella'],
             ]], JSON_THROW_ON_ERROR)),
         ];
 
@@ -111,6 +113,7 @@ final class PropertyProvisionerTest extends TestCase
                 ['name' => 'geo_maria_longitud'],
                 ['name' => 'geo_maria_motivo'],
                 ['name' => 'geo_maria_fecha'],
+                ['name' => 'geo_maria_huella'],
             ]], JSON_THROW_ON_ERROR)),
         ];
 

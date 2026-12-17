@@ -27,7 +27,7 @@ const USAGE = <<<'TXT'
 Uso: php bin/geocode [opciones]
 
 Geocodifica las empresas de HubSpot con ejercicio_geo_seed = true.
-Por defecto procesa solo las pendientes (sin estado o con ERROR_TEMPORAL).
+Por defecto procesa solo las pendientes (sin estado, con ERROR_TEMPORAL o con la dirección cambiada).
 
 Opciones:
   --dry-run    Solo lectura: no crea propiedades ni escribe en HubSpot. Examina todas las empresas seed.

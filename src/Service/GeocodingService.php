@@ -6,6 +6,7 @@ namespace Vexco\Geocoding\Service;
 
 use Vexco\Geocoding\Address\AddressNormalizer;
 use Vexco\Geocoding\Classification\ResultClassifier;
+use Vexco\Geocoding\Domain\AddressFingerprint;
 use Vexco\Geocoding\Domain\Classification;
 use Vexco\Geocoding\Domain\Company;
 use Vexco\Geocoding\Domain\GeocodeStatus;
@@ -49,7 +50,7 @@ final class GeocodingService
         $consecutiveFailures = 0;
 
         foreach (array_values($companies) as $index => $company) {
-            $classification = $this->process($company);
+            $classification = $this->process($company)->withFingerprint(AddressFingerprint::of($company));
 
             if ($classification->status === GeocodeStatus::TemporaryError) {
                 $consecutiveFailures++;

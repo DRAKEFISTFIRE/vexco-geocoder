@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vexco\Geocoding\Nominatim\Variant;
 
 use Vexco\Geocoding\Domain\Address;
+use Vexco\Geocoding\Nominatim\GeocodeHit;
 
 /**
  * «Calle Mallorca, 401» -> «Mallorca 401». En OSM la vía puede llamarse «Carrer de Mallorca»
@@ -31,5 +32,10 @@ final class WithoutStreetType implements AddressVariant
             countryAssumed: $address->countryAssumed,
             notes: $address->notes,
         );
+    }
+
+    public function accepts(Address $original, GeocodeHit $hit): bool
+    {
+        return true; // el clasificador ya contrasta calle, ciudad y número
     }
 }

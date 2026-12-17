@@ -39,4 +39,17 @@ final class FallbackGeocoderTest extends TestCase
     {
         return new Address($street, 'Madrid', null, null, 'es', $countryAssumed);
     }
+
+    public function testForeignResultInAnotherTownIsRejected(): void
+    {
+        $alzira = new GeocodeHit(39.1, -0.4, '', '', '', '', 30, ['town' => 'Alzira']);
+        $inner = $this->createMock(Geocoder::class);
+        $inner->method('search')->willReturnCallback(
+            static fn (Address $a): ?GeocodeHit => $a->countryCode === '' ? $alzira : null
+        );
+
+        $geocoder = new FallbackGeocoder($inner, [new WithoutCountry()]);
+
+        self::assertNull($geocoder->search($this->address('Calle Mayor 1', false)));
+    }
 }

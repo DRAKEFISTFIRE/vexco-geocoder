@@ -6,7 +6,7 @@ namespace Vexco\Geocoding\HubSpot;
 
 use Vexco\Geocoding\Config;
 use Vexco\Geocoding\Domain\Company;
-use Vexco\Geocoding\Domain\GeocodeStatus;
+use Vexco\Geocoding\Domain\GeocodingPolicy;
 
 /**
  * Lectura de empresas seed (ejercicio_geo_seed = true) con paginación.
@@ -29,24 +29,14 @@ final class CompanyRepository
     }
 
     /**
-     * Empresas seed sin estado todavía o con ERROR_TEMPORAL.
+     * Empresas seed nuevas, con ERROR_TEMPORAL o cuya dirección ha cambiado.
+     * HubSpot no puede comparar la huella en un filtro, así que se decide aquí.
      *
      * @return list<Company>
      */
     public function findPending(): array
     {
-        $status = $this->config->propertyName('estado');
-
-        return $this->search([
-            ['filters' => [
-                $this->seedFilter(),
-                ['propertyName' => $status, 'operator' => 'NOT_HAS_PROPERTY'],
-            ]],
-            ['filters' => [
-                $this->seedFilter(),
-                ['propertyName' => $status, 'operator' => 'EQ', 'value' => GeocodeStatus::TemporaryError->value],
-            ]],
-        ]);
+        return array_values(array_filter($this->findAll(), (new GeocodingPolicy())->isPending(...)));
     }
 
     /**
@@ -75,7 +65,8 @@ final class CompanyRepository
     private function search(array $filterGroups): array
     {
         $statusProperty = $this->config->propertyName('estado');
-        $properties = [...self::READ_PROPERTIES, $statusProperty];
+        $fingerprintProperty = $this->config->propertyName('huella');
+        $properties = [...self::READ_PROPERTIES, $statusProperty, $fingerprintProperty];
         $companies = [];
         $after = null;
 
@@ -94,7 +85,7 @@ final class CompanyRepository
 
             foreach ((array) ($response['results'] ?? []) as $item) {
                 if (is_array($item)) {
-                    $companies[] = Company::fromApi($item, $statusProperty);
+                    $companies[] = Company::fromApi($item, $statusProperty, $fingerprintProperty);
                 }
             }
 

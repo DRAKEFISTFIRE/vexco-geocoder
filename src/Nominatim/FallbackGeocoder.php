@@ -31,7 +31,10 @@ final class FallbackGeocoder implements Geocoder
 
             $alternative = $variant->apply($address);
             if ($alternative !== null) {
-                $hit = $this->inner->search($alternative);
+                $candidate = $this->inner->search($alternative);
+                if ($candidate !== null && $variant->accepts($address, $candidate)) {
+                    $hit = $candidate;
+                }
             }
         }
 

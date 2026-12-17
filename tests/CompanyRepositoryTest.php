@@ -11,6 +11,8 @@ use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Vexco\Geocoding\Config;
+use Vexco\Geocoding\Domain\AddressFingerprint;
+use Vexco\Geocoding\Domain\Company;
 use Vexco\Geocoding\HubSpot\CompanyRepository;
 use Vexco\Geocoding\HubSpot\HubSpotClient;
 
@@ -68,23 +70,18 @@ final class CompanyRepositoryTest extends TestCase
         $this->assertSame('2', $this->sentBody(1)['after']);
     }
 
-    public function testPendingSearchUsesTwoFilterGroups(): void
+    public function testPendingIncludesNewAndChangedAddressesOnly(): void
     {
-        $this->repository([new Response(200, [], '{"results":[]}')])->findPending();
+        $unchanged = AddressFingerprint::of(new Company('2', null, null, 'Calle A 1', null, null, null, null, null, 'OK'));
+        $body = json_encode(['results' => [
+            ['id' => '1', 'properties' => ['address' => 'Calle A 1']],
+            ['id' => '2', 'properties' => ['address' => 'Calle A 1', 'geo_maria_estado' => 'OK', 'geo_maria_huella' => $unchanged]],
+            ['id' => '3', 'properties' => ['address' => 'Calle B 2', 'geo_maria_estado' => 'OK', 'geo_maria_huella' => $unchanged]],
+        ]], JSON_THROW_ON_ERROR);
 
-        $groups = $this->sentBody(0)['filterGroups'];
-        $this->assertCount(2, $groups);
+        $pending = $this->repository([new Response(200, [], $body)])->findPending();
 
-        $this->assertSame('NOT_HAS_PROPERTY', $groups[0]['filters'][1]['operator']);
-        $this->assertSame('geo_maria_estado', $groups[0]['filters'][1]['propertyName']);
-
-        $this->assertSame('EQ', $groups[1]['filters'][1]['operator']);
-        $this->assertSame('ERROR_TEMPORAL', $groups[1]['filters'][1]['value']);
-
-        foreach ($groups as $group) {
-            $this->assertSame('ejercicio_geo_seed', $group['filters'][0]['propertyName']);
-            $this->assertSame('true', $group['filters'][0]['value']);
-        }
+        $this->assertSame(['1', '3'], array_map(static fn ($c) => $c->id, $pending));
     }
 
     public function testBlankValuesBecomeNull(): void

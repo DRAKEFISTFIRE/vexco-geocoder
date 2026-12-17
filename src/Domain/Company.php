@@ -21,13 +21,14 @@ final class Company
         public readonly ?string $zip,
         public readonly ?string $country,
         public readonly ?string $geoStatus,
+        public readonly ?string $geoFingerprint = null,
     ) {
     }
 
     /**
      * @param array<string, mixed> $item elemento de "results" de la API de HubSpot
      */
-    public static function fromApi(array $item, string $statusProperty): self
+    public static function fromApi(array $item, string $statusProperty, ?string $fingerprintProperty = null): self
     {
         $props = is_array($item['properties'] ?? null) ? $item['properties'] : [];
 
@@ -42,6 +43,7 @@ final class Company
             zip: self::clean($props['zip'] ?? null),
             country: self::clean($props['country'] ?? null),
             geoStatus: self::clean($props[$statusProperty] ?? null),
+            geoFingerprint: $fingerprintProperty === null ? null : self::clean($props[$fingerprintProperty] ?? null),
         );
     }
 

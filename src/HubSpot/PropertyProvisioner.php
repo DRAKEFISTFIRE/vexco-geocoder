@@ -118,6 +118,14 @@ final class PropertyProvisioner
                 'fieldType' => 'date',
                 'groupName' => $group,
             ],
+            [
+                'name' => $this->config->propertyName('huella'),
+                'label' => 'Geo: huella',
+                'description' => 'Huella de la dirección geocodificada, para detectar cambios.',
+                'type' => 'string',
+                'fieldType' => 'text',
+                'groupName' => $group,
+            ],
         ];
     }
 

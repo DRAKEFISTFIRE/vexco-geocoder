@@ -17,7 +17,7 @@ propiedades `geo_[nombre]_*`. No modifica ningún dato existente.
 ## Uso
 
     php bin/geocode --dry-run    # simulación: no escribe en HubSpot
-    php bin/geocode              # pendientes (sin estado o ERROR_TEMPORAL)
+    php bin/geocode              # nuevas, ERROR_TEMPORAL o con dirección cambiada
     php bin/geocode --force      # reprocesa todas
     php bin/geocode --limit=10
 
