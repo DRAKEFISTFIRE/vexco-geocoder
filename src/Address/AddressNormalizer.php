@@ -16,7 +16,7 @@ use Vexco\Geocoding\Domain\Company;
 final class AddressNormalizer
 {
     private const MAX_STREET_LENGTH = 150;
-
+    private const PO_BOX = '/\b(?:apartado\s+de\s+correos|apdo\b\.?|apartat\s+de\s+correus|p\.?\s?o\.?\s?box|postfach|bo[iî]te\s+postale|casella\s+postale)|^apartado\s+(?:n[ºo°.]*\s*)?\d+/iu';
     /** Valores que equivalen a "vacío". Se comparan sin espacios ni signos en los extremos. */
     private const PLACEHOLDERS = [
         'n/a', 'na', 'xx', 'xxx', 'xxxx', 'test', 'prueba', 'null', 'none', 'ninguna', 'ninguno',
@@ -72,6 +72,9 @@ final class AddressNormalizer
         }
         if (preg_match('/@|https?:|www\./iu', $street) === 1) {
             return NormalizationResult::skipped('El campo dirección contiene un email o una URL, no una dirección.');
+        }
+        if (preg_match(self::PO_BOX, $street) === 1) {
+            return NormalizationResult::skipped('La dirección es un apartado de correos: no corresponde a una ubicación física.');
         }
         if (mb_strlen($street) > self::MAX_STREET_LENGTH) {
             return NormalizationResult::skipped('El campo dirección es un texto libre demasiado largo.');
