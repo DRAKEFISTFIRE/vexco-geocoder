@@ -16,14 +16,17 @@ use Vexco\Geocoding\Nominatim\GeocodeHit;
  *  1. Sin resultado, o solo una zona enorme            -> NO_ENCONTRADA
  *  2. El resultado no encaja (país, ciudad, provincia
  *     del CP, calle o número)                          -> REVISAR (se guardan las coordenadas)
- *  3. Sin número de portal, o solo se sitúa la calle   -> APROXIMADA
- *  4. Nivel de edificio con número coincidente         -> OK
+ *  3. Sin calle, sin número de portal, o solo se
+ *     sitúa la calle o un punto sin número             -> APROXIMADA
+ *  4. El resultado trae número de portal y coincide    -> OK
+ *
+ * OK exige que Nominatim devuelva un número de portal. El nivel de detalle (place_rank 30)
+ * no basta: un punto de interés o un edificio sin número también tiene ese nivel.
  */
 final class ResultClassifier
 {
     /** place_rank de Nominatim: 16 = ciudad, 26 = calle, 30 = edificio/número. */
     private const MIN_PLACE_RANK = 16;
-    private const BUILDING_PLACE_RANK = 30;
 
     /** Claves de la dirección de Nominatim que representan una localidad o un barrio. */
     private const LOCALITY_KEYS = [
@@ -66,6 +69,15 @@ final class ResultClassifier
             return $this->build(GeocodeStatus::Review, $hit, $problems, $address);
         }
 
+        if ($address->isAreaOnly()) {
+            return $this->build(
+                GeocodeStatus::Approximate,
+                $hit,
+                [sprintf('La empresa no tiene calle: la coordenada es el centro de la zona («%s»), no su ubicación exacta.', $hit->displayName)],
+                $address
+            );
+        }
+
         $number = $address->houseNumber();
         if ($number === null) {
             return $this->build(
@@ -76,14 +88,15 @@ final class ResultClassifier
             );
         }
 
-        if ($hit->hasHouseNumber() || $hit->placeRank >= self::BUILDING_PLACE_RANK) {
+        // mismatches() ya ha comprobado que el número devuelto coincide con el pedido.
+        if ($hit->hasHouseNumber()) {
             return new Classification(GeocodeStatus::Ok, $hit->lat, $hit->lon, null);
         }
 
         return $this->build(
             GeocodeStatus::Approximate,
             $hit,
-            [sprintf('Nominatim solo localiza la calle o zona («%s»), no el número %d.', $hit->road() ?? $hit->displayName, $number)],
+            [sprintf('Nominatim no devuelve el número %d (solo «%s»): no se confirma el portal.', $number, $hit->road() ?? $hit->displayName)],
             $address
         );
     }

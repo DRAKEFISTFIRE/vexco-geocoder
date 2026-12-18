@@ -60,8 +60,14 @@ final class AddressNormalizer
         'perú' => 'pe', 'peru' => 'pe',
     ];
 
-    public function __construct(private readonly string $defaultCountry)
-    {
+    /**
+     * @param bool $allowAreaOnly si es true, una empresa sin calle pero con ciudad se geocodifica
+     *                            solo por zona y acabará como APROXIMADA, nunca como OK
+     */
+    public function __construct(
+        private readonly string $defaultCountry,
+        private readonly bool $allowAreaOnly = false,
+    ) {
     }
 
     public function normalize(Company $company): NormalizationResult
@@ -70,7 +76,9 @@ final class AddressNormalizer
 
         $street = $this->clean($company->address);
         if ($street === null) {
-            return NormalizationResult::skipped('La empresa no tiene dirección (calle).');
+            return $this->allowAreaOnly
+                ? $this->normalizeAreaOnly($company)
+                : NormalizationResult::skipped('La empresa no tiene dirección (calle).');
         }
         if (preg_match('/@|https?:|www\./iu', $street) === 1) {
             return NormalizationResult::skipped('El campo dirección contiene un email o una URL, no una dirección.');
@@ -142,6 +150,59 @@ final class AddressNormalizer
             city: $city,
             state: $this->clean($company->state),
             postalCode: $zip,
+            countryCode: $countryCode,
+            countryAssumed: $countryAssumed,
+            notes: $notes,
+        ));
+    }
+
+    /**
+     * ¿Trae la empresa un valor utilizable en este campo? «N/A», «Pendiente», un guion o
+     * solo espacios cuentan como vacío, igual que al normalizar.
+     */
+    public function isFilled(?string $value): bool
+    {
+        return $this->clean($value) !== null;
+    }
+
+    /**
+     * Empresa sin calle. Solo se admite si hay ciudad: un código postal suelto, sin
+     * ciudad, no basta para fiarse de lo que devuelva Nominatim.
+     */
+    private function normalizeAreaOnly(Company $company): NormalizationResult
+    {
+        $notes = ['Sin calle: solo se sitúa la zona (ciudad y código postal).'];
+
+        $city = $this->clean($company->city);
+        $zip = $this->clean($company->zip);
+
+        if ($city !== null && preg_match('/^(\d{4,5})\s+(\D.*)$/u', $city, $m) === 1) {
+            $zip ??= $m[1];
+            $city = $m[2];
+            $notes[] = 'Código postal extraído del campo ciudad.';
+        }
+
+        if ($city === null) {
+            return NormalizationResult::skipped('La empresa no tiene dirección (calle) ni ciudad.');
+        }
+
+        $country = $this->resolveCountry($this->clean($company->country));
+        if ($country === false) {
+            return NormalizationResult::skipped(
+                sprintf('País no reconocido: «%s».', (string) $company->country)
+            );
+        }
+        $countryAssumed = $country === null;
+        $countryCode = $country ?? $this->defaultCountry;
+        if ($countryAssumed) {
+            $notes[] = sprintf('Sin país: se asume «%s».', strtoupper($countryCode));
+        }
+
+        return NormalizationResult::ready(new Address(
+            street: '',
+            city: $city,
+            state: $this->clean($company->state),
+            postalCode: $this->normalizePostalCode($zip, $countryCode, $notes),
             countryCode: $countryCode,
             countryAssumed: $countryAssumed,
             notes: $notes,

@@ -1,0 +1,191 @@
+Modo real: se escribirá en HubSpot.
+Propiedades creadas: geo_aniol_huella
+Empresas a procesar: 178
+
+[1/178] Geo relleno 079 (#481851570380) -> OK
+[2/178] Geo relleno sin dirección 36 (#481851570381) -> OMITIDO | La empresa no tiene dirección (calle).
+[3/178] Geo relleno sin dirección 41 (#481851570382) -> OMITIDO | La empresa no tiene dirección (calle).
+[4/178] Geo relleno sin dirección 31 (#481851570383) -> OMITIDO | La empresa no tiene dirección (calle).
+[5/178] Geo relleno sin dirección 46 (#481851570384) -> OMITIDO | La empresa no tiene dirección (calle).
+[6/178] Geo relleno 082 (#481851570385) -> OK
+[7/178] Geo relleno sin dirección 05 (#481851570386) -> OMITIDO | La empresa no tiene dirección (calle).
+[8/178] Geo relleno 088 (#481851570387) -> OK
+[9/178] Geo relleno 075 (#481851570388) -> OK
+[10/178] Geo relleno sin dirección 25 (#481851570389) -> OMITIDO | La empresa no tiene dirección (calle).
+[11/178] Geo relleno sin dirección 52 (#481851570390) -> OMITIDO | La empresa no tiene dirección (calle).
+[12/178] Geo relleno 085 (#481851570391) -> OK
+[13/178] Geo relleno sin dirección 20 (#481851570392) -> OMITIDO | La empresa no tiene dirección (calle).
+[14/178] Geo relleno sin dirección 57 (#481851570393) -> OMITIDO | La empresa no tiene dirección (calle).
+[15/178] Geo relleno sin dirección 11 (#481851570394) -> OMITIDO | La empresa no tiene dirección (calle).
+[16/178] Geo relleno 086 (#481851570395) -> OK
+[17/178] Geo relleno sin dirección 03 (#481851570396) -> OMITIDO | La empresa no tiene dirección (calle).
+[18/178] Geo relleno 078 (#481851570397) -> OK
+[19/178] Geo relleno sin dirección 14 (#481851570398) -> OMITIDO | La empresa no tiene dirección (calle).
+[20/178] Geo relleno sin dirección 43 (#481851570399) -> OMITIDO | La empresa no tiene dirección (calle).
+[21/178] Geo relleno sin dirección 34 (#481851570400) -> OMITIDO | La empresa no tiene dirección (calle).
+[22/178] Geo relleno sin dirección 22 (#481851570401) -> OMITIDO | La empresa no tiene dirección (calle).
+[23/178] Geo relleno sin dirección 55 (#481851570402) -> OMITIDO | La empresa no tiene dirección (calle).
+[24/178] Geo relleno sin dirección 33 (#481851570403) -> OMITIDO | La empresa no tiene dirección (calle).
+[25/178] Geo relleno sin dirección 44 (#481851570404) -> OMITIDO | La empresa no tiene dirección (calle).
+[26/178] Geo relleno 080 (#481851570405) -> OK
+[27/178] Geo relleno sin dirección 54 (#481851570406) -> OMITIDO | La empresa no tiene dirección (calle).
+[28/178] Geo relleno 083 (#481851570407) -> OK
+[29/178] Geo relleno sin dirección 23 (#481851570408) -> OMITIDO | La empresa no tiene dirección (calle).
+[30/178] Geo relleno sin dirección 07 (#481851570409) -> OMITIDO | La empresa no tiene dirección (calle).
+[31/178] Geo relleno sin dirección 49 (#481851570410) -> OMITIDO | La empresa no tiene dirección (calle).
+[32/178] Geo relleno sin dirección 02 (#481851570411) -> OMITIDO | La empresa no tiene dirección (calle).
+[33/178] Geo relleno sin dirección 12 (#481851570412) -> OMITIDO | La empresa no tiene dirección (calle).
+[34/178] Geo relleno 073 (#481851570413) -> OK
+[35/178] Geo relleno 077 (#481851570414) -> OK
+[36/178] Geo relleno sin dirección 39 (#481851570415) -> OMITIDO | La empresa no tiene dirección (calle).
+[37/178] Geo relleno sin dirección 40 (#481851570416) -> OMITIDO | La empresa no tiene dirección (calle).
+[38/178] Geo relleno 074 (#481851570417) -> OK
+[39/178] Geo relleno sin dirección 29 (#481851570418) -> OMITIDO | La empresa no tiene dirección (calle).
+[40/178] Geo relleno sin dirección 27 (#481851570419) -> OMITIDO | La empresa no tiene dirección (calle).
+[41/178] Geo relleno sin dirección 37 (#481851570420) -> OMITIDO | La empresa no tiene dirección (calle).
+[42/178] Geo relleno sin dirección 50 (#481851570421) -> OMITIDO | La empresa no tiene dirección (calle).
+[43/178] Geo relleno sin dirección 19 (#481851570422) -> OMITIDO | La empresa no tiene dirección (calle).
+[44/178] Geo relleno sin dirección 09 (#481851570423) -> OMITIDO | La empresa no tiene dirección (calle).
+[45/178] Geo relleno 076 (#481851570424) -> OK
+[46/178] Geo relleno sin dirección 17 (#481851570425) -> OMITIDO | La empresa no tiene dirección (calle).
+[47/178] Geo relleno sin dirección 59 (#481851571386) -> OMITIDO | La empresa no tiene dirección (calle).
+[48/178] Geo relleno sin dirección 60 (#481851571387) -> OMITIDO | La empresa no tiene dirección (calle).
+[49/178] Geo relleno sin dirección 15 (#481851571388) -> OMITIDO | La empresa no tiene dirección (calle).
+[50/178] Geo relleno sin dirección 04 (#481851571389) -> OMITIDO | La empresa no tiene dirección (calle).
+[51/178] Geo relleno sin dirección 30 (#481851571390) -> OMITIDO | La empresa no tiene dirección (calle).
+[52/178] Geo relleno sin dirección 47 (#481851571391) -> OMITIDO | La empresa no tiene dirección (calle).
+[53/178] Geo relleno 089 (#481851571392) -> OK
+[54/178] Geo relleno sin dirección 21 (#481851571393) -> OMITIDO | La empresa no tiene dirección (calle).
+[55/178] Geo relleno sin dirección 56 (#481851571394) -> OMITIDO | La empresa no tiene dirección (calle).
+[56/178] Geo relleno sin dirección 26 (#481851571395) -> OMITIDO | La empresa no tiene dirección (calle).
+[57/178] Geo relleno sin dirección 51 (#481851571396) -> OMITIDO | La empresa no tiene dirección (calle).
+[58/178] Geo relleno 084 (#481851571397) -> OK
+[59/178] Geo relleno sin dirección 10 (#481851571398) -> OMITIDO | La empresa no tiene dirección (calle).
+[60/178] Geo relleno 081 (#481851571399) -> OK
+[61/178] Geo relleno sin dirección 35 (#481851571400) -> OMITIDO | La empresa no tiene dirección (calle).
+[62/178] Geo relleno sin dirección 42 (#481851571401) -> OMITIDO | La empresa no tiene dirección (calle).
+[63/178] Geo relleno sin dirección 32 (#481851571402) -> OMITIDO | La empresa no tiene dirección (calle).
+[64/178] Geo relleno sin dirección 45 (#481851571403) -> OMITIDO | La empresa no tiene dirección (calle).
+[65/178] Geo relleno sin dirección 24 (#481851571404) -> OMITIDO | La empresa no tiene dirección (calle).
+[66/178] Geo relleno sin dirección 53 (#481851571405) -> OMITIDO | La empresa no tiene dirección (calle).
+[67/178] Geo relleno sin dirección 13 (#481851571406) -> OMITIDO | La empresa no tiene dirección (calle).
+[68/178] Geo relleno 090 (#481851571407) -> OK
+[69/178] Geo relleno sin dirección 01 (#481851571408) -> OMITIDO | La empresa no tiene dirección (calle).
+[70/178] Geo relleno sin dirección 16 (#481851571409) -> OMITIDO | La empresa no tiene dirección (calle).
+[71/178] Geo relleno sin dirección 06 (#481851571410) -> OMITIDO | La empresa no tiene dirección (calle).
+[72/178] Geo relleno sin dirección 48 (#481851571411) -> OMITIDO | La empresa no tiene dirección (calle).
+[73/178] Geo relleno sin dirección 58 (#481851571412) -> OMITIDO | La empresa no tiene dirección (calle).
+[74/178] Geo relleno 087 (#481851571413) -> OK
+[75/178] Geo relleno sin dirección 08 (#481851571414) -> OMITIDO | La empresa no tiene dirección (calle).
+[76/178] Geo relleno sin dirección 18 (#481851571415) -> OMITIDO | La empresa no tiene dirección (calle).
+[77/178] Geo relleno sin dirección 28 (#481851571416) -> OMITIDO | La empresa no tiene dirección (calle).
+[78/178] Geo relleno sin dirección 38 (#481851571417) -> OMITIDO | La empresa no tiene dirección (calle).
+[79/178] Geo relleno 008 (#481915523270) -> OK
+[80/178] Geo relleno 040 (#481915523271) -> OK
+[81/178] Geo relleno 037 (#481915523272) -> OK
+[82/178] Geo 15 · País incoherente (#481915523273) -> REVISAR | El resultado está en «ES» y la empresa en «MX».
+[83/178] Geo relleno 036 (#481915523274) -> OK
+[84/178] Geo relleno 071 (#481915523275) -> OK
+[85/178] Geo relleno 005 (#481915523276) -> OK
+[86/178] Geo relleno 072 (#481915523277) -> OK
+[87/178] Geo 22 · Guion (#481915523278) -> OMITIDO | La empresa no tiene dirección (calle).
+[88/178] Geo 11 · Diagonal 211 (#481915523279) -> APROXIMADA | Nominatim solo localiza la calle o zona («Avinguda Diagonal»), no el número 211.
+[89/178] Geo 25 · Sede y fiscal distintas (#481915523280) -> OK
+[90/178] Geo 03 · Abandoibarra 2 (#481915523281) -> OK
+[91/178] Geo relleno 065 (#481915523282) -> OK
+[92/178] Geo 17 · Sin ciudad ni CP (#481915523283) -> OMITIDO | Falta la ciudad y un código postal válido: la calle sola es ambigua.
+[93/178] Geo relleno 064 (#481915523284) -> OK
+[94/178] Geo relleno 033 (#481915523285) -> OK
+[95/178] Geo relleno 050 (#481915523286) -> OK
+[96/178] Geo 24 · Sede y fiscal distintas (#481915523287) -> OK
+[97/178] Geo relleno 022 (#481915523288) -> OK
+[98/178] Geo 20 · Apartado de correos (#481915523289) -> OMITIDO | La dirección es un apartado de correos: no corresponde a una ubicación física.
+[99/178] Geo relleno 029 (#481915523290) -> OK
+[100/178] Geo 12 · Pariser Platz (#481915523291) -> APROXIMADA | La dirección no incluye número de portal: solo se sitúa la calle o la zona.
+[101/178] Geo relleno 012 (#481915523292) -> OK
+[102/178] Geo 10 · Abandoibarra espacios (#481915523293) -> OK
+[103/178] Geo 26 · Sede y fiscal distintas (#481915523294) -> OK
+[104/178] Geo 02 · Ruiz de Alarcón 23 (#481915523295) -> OK
+[105/178] Geo relleno 057 (#481915523296) -> OK
+[106/178] Geo 06 · Colosseo 1 (#481915523297) -> OK
+[107/178] Geo 28 · Solo fiscal (#481915523298) -> OMITIDO | La empresa no tiene dirección (calle).
+[108/178] Geo relleno 024 (#481915523299) -> OK
+[109/178] Geo relleno 058 (#481915523300) -> OK
+[110/178] Geo relleno 030 (#481915523301) -> OK
+[111/178] Geo relleno 014 (#481915523302) -> OK
+[112/178] Geo relleno 001 (#481915523303) -> OK
+[113/178] Geo relleno 052 (#481915523304) -> OK
+[114/178] Geo relleno 002 (#481915523305) -> OK
+[115/178] Geo 18 · Solo ciudad (#481915523306) -> OMITIDO | La empresa no tiene dirección (calle).
+[116/178] Geo 04 · López Piñero 7 (#481915523307) -> OK
+[117/178] Geo relleno 042 (#481915523308) -> OK
+[118/178] Geo 13 · Praça do Comércio (#481915523309) -> APROXIMADA | La dirección no incluye número de portal: solo se sitúa la calle o la zona.
+[119/178] Geo relleno 023 (#481915523310) -> OK
+[120/178] Geo relleno 031 (#481915523311) -> OK
+[121/178] Geo relleno 047 (#481915523312) -> OK
+[122/178] Geo relleno 051 (#481915523313) -> OK
+[123/178] Geo relleno 038 (#481915523314) -> OK
+[124/178] Geo relleno 048 (#481915523315) -> OK
+[125/178] Geo relleno 003 (#481915523316) -> OK
+[126/178] Geo relleno 061 (#481915523317) -> OK
+[127/178] Geo relleno 041 (#481915523318) -> OK
+[128/178] Geo relleno 011 (#481915523319) -> OK
+[129/178] Geo relleno 019 (#481915523320) -> OK
+[130/178] Geo 19 · Calle inventada (#481915523321) -> NO_ENCONTRADA | Nominatim no encontró la dirección «Carrer Inventat 9999, 08000 Barcelona».
+[131/178] Geo relleno 009 (#481915524282) -> OK
+[132/178] Geo relleno 066 (#481915524283) -> OK
+[133/178] Geo 08 · C/ Mallorca minúsculas (#481915524284) -> OK
+[134/178] Geo relleno 046 (#481915524285) -> OK
+[135/178] Geo 23 · N/A (#481915524286) -> OMITIDO | La empresa no tiene dirección (calle).
+[136/178] Geo relleno 013 (#481915524287) -> OK
+[137/178] Geo relleno 059 (#481915524288) -> OK
+[138/178] Geo 27 · Solo fiscal (#481915524289) -> OMITIDO | La empresa no tiene dirección (calle).
+[139/178] Geo 16 · Valencia (Venezuela) (#481915524290) -> NO_ENCONTRADA | Nominatim no encontró la dirección «Plaza Mayor 1, Valencia».
+[140/178] Geo relleno 034 (#481915524291) -> OK
+[141/178] Geo relleno 039 (#481915524292) -> OK
+[142/178] Geo relleno 049 (#481915524293) -> OK
+[143/178] Geo relleno 062 (#481915524294) -> OK
+[144/178] Geo 07 · Anatole France 5 (#481915524295) -> OK
+[145/178] Geo relleno 018 (#481915524296) -> OK
+[146/178] Geo relleno 006 (#481915524297) -> OK
+[147/178] Geo relleno 067 (#481915524298) -> OK
+[148/178] Geo relleno 056 (#481915524299) -> OK
+[149/178] Geo relleno 053 (#481915524300) -> OK
+[150/178] Geo relleno 070 (#481915524301) -> OK
+[151/178] Geo 21 · Pendiente (#481915524302) -> OMITIDO | La empresa no tiene dirección (calle).
+[152/178] Geo 01 · Mallorca 401 (#481915524303) -> OK
+[153/178] Geo relleno 060 (#481915524304) -> OK
+[154/178] Geo relleno 028 (#481915524305) -> OK
+[155/178] Geo relleno 035 (#481915524306) -> OK
+[156/178] Geo relleno 025 (#481915524307) -> OK
+[157/178] Geo relleno 055 (#481915524308) -> OK
+[158/178] Geo relleno 032 (#481915524309) -> OK
+[159/178] Geo relleno 068 (#481915524310) -> OK
+[160/178] Geo relleno 063 (#481915524311) -> OK
+[161/178] Geo relleno 027 (#481915524312) -> OK
+[162/178] Geo relleno 017 (#481915524313) -> OK
+[163/178] Geo relleno 004 (#481915524314) -> OK
+[164/178] Geo relleno 069 (#481915524315) -> OK
+[165/178] Geo relleno 045 (#481915524316) -> OK
+[166/178] Geo relleno 007 (#481915524317) -> OK
+[167/178] Geo relleno 020 (#481915524318) -> OK
+[168/178] Geo 05 · La Rambla 91 (#481915524319) -> OK
+[169/178] Geo relleno 026 (#481915524320) -> OK
+[170/178] Geo relleno 015 (#481915524321) -> OK
+[171/178] Geo 14 · CP de otra ciudad (#481915524322) -> REVISAR | La ciudad del resultado («Cubelles») no coincide con «Barcelona». El código postal del resultado (08880) es de otra provincia que el de la empresa (28014).
+[172/178] Geo relleno 016 (#481915524323) -> OK
+[173/178] Geo 09 · Ruiz de Alarcón sin país (#481915524324) -> OK
+[174/178] Geo relleno 021 (#481915524325) -> OK
+[175/178] Geo relleno 054 (#481915524326) -> OK
+[176/178] Geo relleno 010 (#481915524327) -> OK
+[177/178] Geo relleno 043 (#481915524328) -> OK
+[178/178] Geo relleno 044 (#481915524329) -> OK
+
+=== Resumen ===
+OK              103
+APROXIMADA      3
+REVISAR         2
+NO_ENCONTRADA   2
+ERROR_TEMPORAL  0
+OMITIDO         68
+TOTAL           178

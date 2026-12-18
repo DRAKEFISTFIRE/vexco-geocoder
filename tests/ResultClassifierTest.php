@@ -84,7 +84,7 @@ final class ResultClassifierTest extends TestCase
 
         $this->assertSame(GeocodeStatus::Approximate, $result->status);
         $this->assertNotNull($result->lat);
-        $this->assertStringContainsString('no el número 22', $result->reason);
+        $this->assertStringContainsString('no devuelve el número 22', $result->reason);
     }
 
     public function testAddressWithoutHouseNumberIsAtBestApproximate(): void
@@ -194,5 +194,56 @@ final class ResultClassifierTest extends TestCase
         $result = $this->classify($this->address(), $hit);
 
         $this->assertSame(GeocodeStatus::Approximate, $result->status);
+    }
+
+    public function testBuildingLevelResultWithoutHouseNumberIsNotOk(): void
+    {
+        // Punto de interés o edificio sin número: tiene place_rank 30 pero no confirma el portal.
+        $hit = new GeocodeHit(41.3874, 2.1686, 'Mercat de Balmes, Barcelona', 'amenity', 'marketplace', 'amenity', 30, [
+            'road' => 'Carrer de Balmes', 'city' => 'Barcelona', 'postcode' => '08007', 'country_code' => 'es',
+        ]);
+
+        $result = $this->classify($this->address(), $hit);
+
+        $this->assertSame(GeocodeStatus::Approximate, $result->status);
+        $this->assertNotNull($result->lat);
+        $this->assertStringContainsString('no devuelve el número 22', $result->reason);
+    }
+
+    public function testHouseNumberFromResultIsRequiredForOkEvenWithExactStreet(): void
+    {
+        $withNumber = $this->classify($this->address(), $this->hit(['house_number' => '22']));
+        $withoutNumber = $this->classify($this->address(), new GeocodeHit(
+            41.3874, 2.1686, 'Carrer de Balmes, Barcelona', 'building', 'yes', 'building', 30, [
+                'road' => 'Carrer de Balmes', 'city' => 'Barcelona', 'postcode' => '08007', 'country_code' => 'es',
+            ]
+        ));
+
+        $this->assertSame(GeocodeStatus::Ok, $withNumber->status);
+        $this->assertSame(GeocodeStatus::Approximate, $withoutNumber->status);
+    }
+
+    public function testAreaOnlyAddressIsApproximateAndNeverOk(): void
+    {
+        $address = new Address('', 'Barcelona', null, '08007', 'es', false, ['Sin calle: solo se sitúa la zona (ciudad y código postal).']);
+        $hit = new GeocodeHit(41.39, 2.16, 'Barcelona, Cataluña, España', 'boundary', 'administrative', 'city', 16, [
+            'city' => 'Barcelona', 'country_code' => 'es',
+        ]);
+
+        $result = $this->classify($address, $hit);
+
+        $this->assertSame(GeocodeStatus::Approximate, $result->status);
+        $this->assertNotNull($result->lat);
+        $this->assertStringContainsString('no tiene calle', $result->reason);
+    }
+
+    public function testAreaOnlyAddressInAnotherCityStillNeedsReview(): void
+    {
+        $address = new Address('', 'Badalona', null, null, 'es', false);
+        $hit = new GeocodeHit(41.39, 2.16, 'Barcelona, Cataluña, España', 'boundary', 'administrative', 'city', 16, [
+            'city' => 'Barcelona', 'country_code' => 'es',
+        ]);
+
+        $this->assertSame(GeocodeStatus::Review, $this->classify($address, $hit)->status);
     }
 }

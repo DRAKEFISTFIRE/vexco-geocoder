@@ -1,0 +1,296 @@
+
+:root {
+    color-scheme: light dark;
+
+    /* Colores principales */
+    --bg: #fff;
+    --fg: #1b1f24;
+    --muted: #5f6b76;
+    --line: #d8dee4;
+    --card: #f6f8fa;
+    --accent: #0b5fff;
+
+    /* Estados */
+    --ok: #1a7f37;
+    --warn: #9a6700;
+    --bad: #cf222e;
+    --neutral: #57606a;
+}
+
+/* ========================================
+   TEMA OSCURO
+======================================== */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0f1318;
+        --fg: #e6edf3;
+        --muted: #9aa7b4;
+        --line: #2d333b;
+        --card: #161b22;
+        --accent: #6ea8ff;
+
+        --ok: #56d364;
+        --warn: #e3b341;
+        --bad: #ff7b72;
+        --neutral: #9aa7b4;
+    }
+}
+
+/* ========================================
+   RESET Y CONFIGURACIÓN GENERAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+/* ========================================
+   ESTRUCTURA Y CONTENEDORES
+======================================== */
+
+header,
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 6px 12px;
+}
+
+.card {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+}
+
+/* ========================================
+   TÍTULOS Y TEXTOS
+======================================== */
+
+h1 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.1rem;
+    margin: 24px 0 8px;
+}
+
+.muted {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.error {
+    color: var(--bad);
+}
+
+code {
+    background: var(--card);
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+/* ========================================
+   BOTONES Y ACCIONES
+======================================== */
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+}
+
+button {
+    font: inherit;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: transparent;
+    color: var(--accent);
+}
+
+button.link {
+    border: 0;
+    background: none;
+    color: var(--accent);
+    padding: 4px 0;
+    text-decoration: underline;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   FORMULARIOS
+======================================== */
+
+input,
+select {
+    font: inherit;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--fg);
+    width: 100%;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: .9rem;
+}
+
+label.inline {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+}
+
+label.inline input {
+    width: auto;
+}
+
+/* ========================================
+   FILTROS Y ETIQUETAS
+======================================== */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 4px;
+}
+
+.chip {
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--line);
+    border-radius: 999px;
+}
+
+.chip[aria-pressed="true"] {
+    outline: 2px solid var(--accent);
+}
+
+.badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: .8rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+}
+
+/* ========================================
+   ESTADOS DE GEOCODIFICACIÓN
+======================================== */
+
+.st-OK {
+    color: var(--ok);
+    border-color: var(--ok);
+}
+
+.st-APROXIMADA {
+    color: var(--warn);
+    border-color: var(--warn);
+}
+
+.st-REVISAR,
+.st-NO_ENCONTRADA {
+    color: var(--bad);
+    border-color: var(--bad);
+}
+
+.st-ERROR_TEMPORAL {
+    color: var(--warn);
+    border-color: var(--warn);
+}
+
+.st-OMITIDO,
+.st-SIN_PROCESAR {
+    color: var(--neutral);
+    border-color: var(--neutral);
+}
+
+/* ========================================
+   TABLAS
+======================================== */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    white-space: nowrap;
+}
+
+td.reason {
+    min-width: 260px;
+    max-width: 480px;
+}
+
+/* ========================================
+   INDICADORES SÍ / NO
+======================================== */
+
+.yn.yes {
+    color: var(--ok);
+    font-weight: 700;
+}
+
+.yn.no {
+    color: var(--muted);
+}

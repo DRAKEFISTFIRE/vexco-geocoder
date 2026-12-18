@@ -33,13 +33,16 @@ Opciones:
   --dry-run    Solo lectura: no crea propiedades ni escribe en HubSpot. Examina todas las empresas seed.
   --force      Reprocesa todas las empresas seed, aunque ya tengan estado.
   --limit=N    Procesa como máximo N empresas.
+  --area-fallback
+               Las empresas sin calle pero con ciudad se geocodifican por zona y quedan como
+               APROXIMADA (nunca OK). Para reprocesar las ya omitidas, combínalo con --force.
   --help       Muestra esta ayuda.
 
 Códigos de salida: 0 correcto; 1 ejecución con problemas; 2 error de configuración o de uso.
 
 TXT;
 
-$options = getopt('', ['dry-run', 'force', 'limit:', 'help']);
+$options = getopt('', ['dry-run', 'force', 'limit:', 'area-fallback', 'help']);
 
 if (isset($options['help'])) {
     echo USAGE;
@@ -58,6 +61,7 @@ if (isset($options['limit'])) {
 
 $dryRun = isset($options['dry-run']);
 $force = isset($options['force']);
+$areaFallback = isset($options['area-fallback']);
 
 try {
     $config = Config::fromEnvironment($root);
@@ -80,7 +84,7 @@ try {
     echo sprintf("Empresas a procesar: %d\n\n", count($companies));
 
     $service = new GeocodingService(
-        new AddressNormalizer($config->defaultCountry),
+        new AddressNormalizer($config->defaultCountry, $areaFallback),
         new FallbackGeocoder(
             NominatimClient::fromConfig($config, $root . '/var/cache/nominatim'),
             [new WithoutStreetType(), new WithoutCountry()],
@@ -108,6 +112,9 @@ try {
     exit(2);
 } catch (HubSpotApiException $e) {
     fwrite(STDERR, 'Error de HubSpot: ' . $e->getMessage() . "\n");
+    exit(1);
+} catch (\Throwable $e) {
+    fwrite(STDERR, 'Error inesperado: ' . $e->getMessage() . "\n");
     exit(1);
 }
 

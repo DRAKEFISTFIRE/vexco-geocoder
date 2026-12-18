@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geocodificación de empresas</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <header>
+    <h1>Geocodificación de empresas</h1>
+    <p class="muted">Vista de solo lectura de las empresas seed de HubSpot y de su resultado guardado.</p>
+    <div class="actions">
+      <button id="load-hubspot" type="button">Cargar de HubSpot</button>
+      <button id="load-demo" type="button" class="secondary">Ver datos de ejemplo</button>
+      <button id="export-csv" type="button" class="secondary" disabled>Exportar CSV (filas visibles)</button>
+      <span id="mode" class="badge" hidden></span>
+    </div>
+    <p id="message" role="status" hidden></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-filters">
+      <h2 id="h-filters">Filtros</h2>
+      <div class="grid">
+        <label>Buscar
+          <input id="f-text" type="search" placeholder="empresa, calle, ciudad, motivo…" autocomplete="off">
+        </label>
+        <label>¿Tiene ciudad?
+          <select id="f-city"><option value="any">Da igual</option><option value="yes">Sí</option><option value="no">No</option></select>
+        </label>
+        <label>¿Tiene calle?
+          <select id="f-street"><option value="any">Da igual</option><option value="yes">Sí</option><option value="no">No</option></select>
+        </label>
+        <label>¿Tiene CP?
+          <select id="f-zip"><option value="any">Da igual</option><option value="yes">Sí</option><option value="no">No</option></select>
+        </label>
+        <label>¿Tiene número de portal?
+          <select id="f-portal"><option value="any">Da igual</option><option value="yes">Sí</option><option value="no">No</option></select>
+        </label>
+        <label>Preparación
+          <select id="f-prep">
+            <option value="any">Todas</option>
+            <option value="lista">Lista para geocodificar</option>
+            <option value="zona">Solo zona (sin calle, con ciudad)</option>
+            <option value="omitida">Se omite</option>
+          </select>
+        </label>
+      </div>
+      <div id="chips" class="chips" aria-label="Filtrar por estado"></div>
+      <button id="reset" type="button" class="link">Quitar todos los filtros</button>
+    </section>
+
+    <section aria-labelledby="h-cols">
+      <h2 id="h-cols">Columnas</h2>
+      <p class="muted">Marca las que quieres ver. Se recuerdan en este navegador.</p>
+      <div id="cols" class="cols"></div>
+    </section>
+
+    <section aria-labelledby="h-table">
+      <h2 id="h-table">Empresas <span id="count" class="muted"></span></h2>
+      <div class="table-wrap"><table id="table"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section aria-labelledby="h-check">
+      <h2 id="h-check">Probar una dirección</h2>
+      <p class="muted">Geocodifica una dirección escrita aquí con las mismas reglas del proceso. No guarda nada en HubSpot.</p>
+      <form id="check-form" class="grid" autocomplete="off">
+        <label>Calle y número <input name="street" maxlength="200" placeholder="Carrer de Balmes 22"></label>
+        <label>Ciudad <input name="city" maxlength="200" placeholder="Barcelona"></label>
+        <label>Código postal <input name="zip" maxlength="20" placeholder="08007"></label>
+        <label>País <input name="country" maxlength="60" placeholder="España (vacío = se asume el de .env)"></label>
+        <label class="inline"><input type="checkbox" name="area"> Permitir solo zona si no hay calle (como <code>--area-fallback</code>)</label>
+        <div><button type="submit">Geocodificar</button></div>
+      </form>
+      <div id="check-result" class="card" hidden></div>
+    </section>
+  </main>
+
+  <script src="assets/filters.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

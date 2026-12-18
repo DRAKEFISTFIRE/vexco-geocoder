@@ -38,10 +38,16 @@ final class Address
         return $this->houseNumber() !== null;
     }
 
+    /** Dirección sin calle: solo ciudad y/o código postal (modo --area-fallback). */
+    public function isAreaOnly(): bool
+    {
+        return $this->street === '';
+    }
+
     /** Texto libre para el parámetro q de Nominatim. */
     public function toQuery(): string
     {
-        $parts = [$this->street];
+        $parts = $this->street === '' ? [] : [$this->street];
 
         $locality = trim(($this->postalCode ?? '') . ' ' . ($this->city ?? ''));
         if ($locality !== '') {

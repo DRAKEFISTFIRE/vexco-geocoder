@@ -10,7 +10,7 @@ use Vexco\Geocoding\Domain\GeocodingPolicy;
 
 /**
  * Lectura de empresas seed (ejercicio_geo_seed = true) con paginación.
- * Solo lee; la escritura de resultados irá en otro commit.
+  * Solo lee; la escritura de resultados está en HubSpotResultWriter.
  */
 final class CompanyRepository
 {
